@@ -394,7 +394,7 @@ scene.add(impostor);</pre></div>
 
 <p>In Kvyverse the same code is a <em>material shader</em> asset: it assigns <code>output = { positionNode, colorNode, normalNode }</code>, and the textures and the radius are uniforms of the asset (<code>uniforms.albedo</code>, <code>uniforms.normalDepth</code>, <code>uniforms.radius</code>). Set the normal atlas to <code>LinearSRGBColorSpace</code> in the texture inspector, create the strip mesh as a freeform geometry asset with the vertex data from step 1, and put the mesh at <code>center</code>. The two full shaders running in this demo, without and with step 8:</p>
 
-<details class="code-full">
+<div class="code-full">
 <summary>Full shader · ImpostorStrips (TSL material shader)</summary>
 <div class="code"><div class="code-head"><span class="code-lang">TypeScript · TSL</span><span class="code-file">ImpostorStrips</span></div><pre data-lang="ts">// Octahedral impostor with 3-frame blending and an 8-row cutout.
 // Atlas: 8x8 hemi-octahedral frames (baked in Blender, Z-up), frame (i,j) at uv cell (i/8, j/8), j=0 at the bottom.
@@ -555,9 +555,9 @@ output = {
 	colorNode: vec4(rgb, alpha),
 	normalNode: nView,
 };</pre></div>
-</details>
+</div>
 
-<details class="code-full">
+<div class="code-full">
 <summary>Full shader · ImpostorStripsParallax (TSL material shader)</summary>
 <div class="code"><div class="code-head"><span class="code-lang">TypeScript · TSL</span><span class="code-file">ImpostorStripsParallax</span></div><pre data-lang="ts">// Octahedral impostor with 3-frame blending, an 8-row cutout and depth parallax correction.
 // Same as ImpostorStrips, except where each frame is sampled:
@@ -764,7 +764,7 @@ output = {
 	colorNode: vec4(rgb, alpha),
 	normalNode: nView,
 };</pre></div>
-</details>
+</div>
 
 <h2>Part 3. Preparing the assets</h2>
 
@@ -858,7 +858,7 @@ normal_atlas[cell] = np.concatenate([dilate(n * 0.5 + 0.5, solid), depth[..., No
 <div class="code"><div class="code-head"><span class="code-lang">Shell</span><span class="code-file">terminal</span></div><pre data-lang="shell">magick impostor_albedo_alpha.png -define webp:lossless=true -define webp:exact=true impostor_albedo_alpha.webp
 magick impostor_normal_depth.png -define webp:lossless=true -define webp:exact=true impostor_normal_depth.webp</pre></div>
 
-<details class="code-full">
+<div class="code-full">
 <summary>Full script · bake_impostor.py (Blender 5)</summary>
 <div class="code"><div class="code-head"><span class="code-lang">Python · Blender</span><span class="code-file">bake_impostor.py</span></div><pre data-lang="python"># Bake an 8x8 hemi-octahedral impostor from one mesh object (Blender 5.x).
 # Run from the Scripting workspace with the model in the scene. Writes to OUT_DIR:
@@ -1099,7 +1099,7 @@ data = {
 with open(os.path.join(OUT_DIR, "impostor_data.json"), "w") as fh:
     json.dump(data, fh, separators=(",", ":"))
 print("done:", OUT_DIR)</pre></div>
-</details>
+</div>
 
 <h2>Part 4. Advanced notes</h2>
 
