@@ -6,7 +6,6 @@ Tutorial in three.js TSL</h1>
 <li>3-frame blending</li>
 <li>Depth parallax</li>
 </ul>
-<p class="doc-meta">Kvyverse · three.js r186 (WebGPU) · TSL · Blender 5.2.0 LTS</p>
 </header>
 
 <p class="lead">A tree with 6,265 triangles drawn with 16. The tree is replaced by an <em>impostor</em>: a flat card that shows a picture of the tree taken from the direction closest to the camera. The card is not a plain rectangle. It is cut into 8 horizontal strips that follow the outline of the tree, so the GPU shades roughly half as many pixels. The scene on the left runs the result; use <em>Strips</em>, <em>Blend</em>, <em>Parallax</em> and <em>Mesh</em> to compare.</p>
